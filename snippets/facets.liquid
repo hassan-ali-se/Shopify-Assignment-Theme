@@ -402,6 +402,54 @@
                   </details>
               {% endcase %}
             {%- endfor -%}
+
+            {% comment %} Collections Navigation Filter {% endcomment %}
+            {%- if filter_type == 'vertical' or filter_type == 'horizontal' -%}
+              <details
+                id="Details-Collections-{{ section.id }}"
+                class="{% if filter_type == 'horizontal' %}disclosure-has-popup facets__disclosure{% else %}facets__disclosure-vertical{% endif %} js-filter collection-nav-filter"
+                data-index="collections"
+                {% if filter_type == 'vertical' %}
+                  open
+                {% endif %}
+              >
+                <summary
+                  class="facets__summary caption-large focus-offset"
+                  aria-label="Collections"
+                >
+                  <div>
+                    <span>Collections</span>
+                    {% render 'icon-caret' %}
+                  </div>
+                </summary>
+                <div
+                  id="Facet-Collections-{{ section.id }}"
+                  class="{% if filter_type == 'horizontal' %}facets__display{% else %}facets__display-vertical{% endif %} collection-nav-filter__display"
+                >
+                  <ul
+                    class="{% if filter_type != 'vertical' %}facets__list{% endif %} list-unstyled collection-nav-filter__list"
+                    role="list"
+                  >
+                    {%- for col in collections -%}
+                      {%- unless col.handle == 'frontpage' -%}
+                        <li class="list-menu__item facets__item collection-nav-filter__item">
+                          <a
+                            href="{{ col.url }}"
+                            class="collection-nav-filter__link{% if results.handle == col.handle %} collection-nav-filter__link--active{% endif %}"
+                            aria-current="{% if results.handle == col.handle %}page{% else %}false{% endif %}"
+                          >
+                            <span class="collection-nav-filter__dot"></span>
+                            <span class="collection-nav-filter__name">{{ col.title | escape }}</span>
+                            <span class="collection-nav-filter__count">({{ col.products_count }})</span>
+                          </a>
+                        </li>
+                      {%- endunless -%}
+                    {%- endfor -%}
+                  </ul>
+                </div>
+              </details>
+            {%- endif -%}
+
             <noscript>
               <button type="submit" class="facets__button-no-js button button--secondary">
                 {{ 'products.facets.filter_button' | t }}
@@ -861,6 +909,60 @@
                   {% endcase %}
                 {%- endfor -%}
               {%- endif -%}
+
+              {% comment %} Mobile Collections Navigation Filter {% endcomment %}
+              <details
+                id="Details-Mobile-Collections-{{ section.id }}"
+                class="mobile-facets__details collection-nav-filter"
+                data-index="mobile-collections"
+              >
+                <summary class="mobile-facets__summary focus-inset">
+                  <div>
+                    <span>Collections</span>
+                    <span class="mobile-facets__arrow no-js-hidden">{% render 'icon-arrow' %}</span>
+                    <noscript>{% render 'icon-caret' %}</noscript>
+                  </div>
+                </summary>
+                <div
+                  id="FacetMobile-Collections-{{ section.id }}"
+                  class="mobile-facets__submenu gradient"
+                >
+                  <button
+                    class="mobile-facets__close-button link link--text focus-inset"
+                    aria-expanded="true"
+                    type="button"
+                  >
+                    {% render 'icon-arrow' %}
+                    Collections
+                  </button>
+                  <ul class="mobile-facets__list list-unstyled collection-nav-filter__list" role="list">
+                    {%- for col in collections -%}
+                      {%- unless col.handle == 'frontpage' -%}
+                        <li class="mobile-facets__item list-menu__item collection-nav-filter__item">
+                          <a
+                            href="{{ col.url }}"
+                            class="mobile-facets__label collection-nav-filter__link{% if results.handle == col.handle %} collection-nav-filter__link--active{% endif %}"
+                            aria-current="{% if results.handle == col.handle %}page{% else %}false{% endif %}"
+                          >
+                            <span class="collection-nav-filter__dot"></span>
+                            <span class="collection-nav-filter__name">{{ col.title | escape }}</span>
+                            <span class="collection-nav-filter__count">({{ col.products_count }})</span>
+                          </a>
+                        </li>
+                      {%- endunless -%}
+                    {%- endfor -%}
+                  </ul>
+                  <div class="no-js-hidden mobile-facets__footer gradient">
+                    <button
+                      type="button"
+                      class="no-js-hidden button button--primary"
+                      onclick="this.closest('.mobile-facets__wrapper').querySelector('summary').click()"
+                    >
+                      {{ 'products.facets.apply' | t }}
+                    </button>
+                  </div>
+                </div>
+              </details>
 
               {%- if enable_sorting -%}
                 <div

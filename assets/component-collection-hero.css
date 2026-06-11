@@ -1,3 +1,7 @@
+.collection-hero {
+  padding-top: 10rem;
+}
+
 .collection-hero__inner {
   display: flex;
   flex-direction: column;
@@ -26,7 +30,7 @@
 
 @media screen and (min-width: 750px) {
   .collection-hero {
-    padding: 0;
+    padding-top: 9rem;
   }
 
   .collection-hero__inner {
