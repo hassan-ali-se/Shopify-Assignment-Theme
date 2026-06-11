@@ -2,47 +2,11 @@
   "sections": {
     "hero_banner": {
       "type": "hero-banner",
-      "blocks": {
-        "slide_1": {
-          "type": "hero_slide",
-          "settings": {
-            "heading_1": "Welcome To TenTwenty Farms",
-            "heading_2": "From Our Farms\nTo Your Hands",
-            "cta_text": "Contact us"
-          }
-        },
-        "slide_2": {
-          "type": "hero_slide",
-          "settings": {
-            "heading_1": "Welcome To TenTwenty Farms",
-            "heading_2": "From Our Farms\nTo Your Hands",
-            "cta_text": "Contact us"
-          }
-        },
-        "slide_3": {
-          "type": "hero_slide",
-          "settings": {
-            "heading_1": "Welcome To TenTwenty Farms",
-            "heading_2": "From Our Farms\nTo Your Hands",
-            "cta_text": "Contact us"
-          }
-        },
-        "slide_4": {
-          "type": "hero_slide",
-          "settings": {
-            "heading_1": "Welcome To TenTwenty Farms",
-            "heading_2": "From Our Farms\nTo Your Hands",
-            "cta_text": "Contact us"
-          }
-        }
-      },
-      "block_order": [
-        "slide_1",
-        "slide_2",
-        "slide_3",
-        "slide_4"
-      ],
-      "settings": {}
+      "settings": {
+        "heading_1": "Welcome To TenTwenty Farms",
+        "heading_2": "From Our Farms\nTo Your Hands",
+        "cta_text": "Contact us"
+      }
     },
     "quality_products": {
       "type": "quality-products",
@@ -81,14 +45,48 @@
     },
     "image_gallery": {
       "type": "image-gallery",
+      "blocks": {
+        "image_1": {
+          "type": "image",
+          "settings": {}
+        },
+        "image_2": {
+          "type": "image",
+          "settings": {}
+        },
+        "image_3": {
+          "type": "image",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "image_1",
+        "image_2",
+        "image_3"
+      ],
       "settings": {}
     },
     "testimonials": {
       "type": "testimonials",
-      "settings": {}
-    },
-    "featured_products_custom": {
-      "type": "featured-products",
+      "blocks": {
+        "testimonial_1": {
+          "type": "testimonial",
+          "settings": {}
+        },
+        "testimonial_2": {
+          "type": "testimonial",
+          "settings": {}
+        },
+        "testimonial_3": {
+          "type": "testimonial",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "testimonial_1",
+        "testimonial_2",
+        "testimonial_3"
+      ],
       "settings": {}
     }
   },
@@ -96,7 +94,6 @@
     "hero_banner",
     "quality_products",
     "image_gallery",
-    "testimonials",
-    "featured_products_custom"
+    "testimonials"
   ]
 }

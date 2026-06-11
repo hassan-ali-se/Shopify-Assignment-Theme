@@ -1,0 +1,186 @@
+.quality-products {
+  padding: 7rem 0 5rem;
+  overflow: hidden;
+  text-align: center;
+}
+.quality-products__header {
+  margin-bottom: 4rem;
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.quality-products__header h2,
+.quality-products__description {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.75s ease, transform 0.75s ease;
+}
+.quality-products.is-visible .quality-products__header {
+  opacity: 1;
+  transform: translateY(0);
+}
+.quality-products.is-visible .quality-products__header h2 {
+  opacity: 1;
+  transform: translateY(0);
+}
+.quality-products.is-visible .quality-products__description {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0.22s;
+}
+.quality-products__header h2 {
+  margin: 0 0 2rem;
+  font-size: clamp(3rem, 4vw, 5.6rem);
+  line-height: 1.3;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.quality-products__description {
+  font-size: clamp(1.6rem, 2vw, 2.4rem);
+  max-width: 750px;
+  margin: 0 auto;
+  color: rgba(var(--color-foreground), 0.75);
+  line-height: 1.45;
+  text-align: center;
+}
+.quality-products__slider {
+  --slide-width: clamp(280px, 32vw, 434.9px);
+  position: relative;
+  width: 100%;
+  height: clamp(430px, 46vw, 650px);
+  cursor: none;
+  touch-action: pan-y;
+  user-select: none;
+}
+.quality-products__slider.is-dragging {
+  cursor: none;
+}
+.quality-products__track {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+.quality-products__item {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: var(--slide-width);
+  aspect-ratio: 434.9 / 619.21;
+  display: flex;
+  justify-content: center;
+  transform: translate3d(-50%, 24px, 0) rotate(-8deg) scale(0.92);
+  opacity: 0.86;
+  transition:
+    transform 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.65s ease;
+  will-change: transform;
+}
+.quality-products__slider.is-dragging .quality-products__item {
+  transition: none;
+}
+.quality-products__slider .custom-product-card,
+.quality-products__slider .custom-product-card__image-wrapper,
+.quality-products__slider .custom-product-card__image-wrapper img,
+.quality-products__slider .custom-product-card__image-wrapper svg {
+  cursor: none;
+}
+.quality-products__item.is-active {
+  opacity: 1;
+}
+.quality-products__drag-cursor {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.86);
+  color: #111;
+  opacity: 0;
+  transform: translate3d(-50%, -50%, 0) scale(0.82);
+  pointer-events: none;
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.12);
+  transition: opacity 0.18s ease, transform 0.18s ease;
+  backdrop-filter: blur(3px);
+}
+.quality-products__slider:hover .quality-products__drag-cursor,
+.quality-products__slider.is-dragging .quality-products__drag-cursor {
+  opacity: 1;
+  transform: translate3d(-50%, -50%, 0) scale(1);
+}
+.quality-products__slider.is-dragging .quality-products__drag-cursor {
+  transform: translate3d(-50%, -50%, 0) scale(0.92);
+}
+
+.quality-products__active-info {
+  min-height: 72px;
+  margin-top: 1.5rem;
+  overflow: hidden;
+  text-align: center;
+  position: relative;
+}
+.quality-products__active-copy {
+  transition:
+    opacity 0.68s ease,
+    transform 0.68s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.quality-products__active-copy--location {
+  transition-delay: 0.12s;
+}
+.quality-products__active-info.is-exiting .quality-products__active-copy--title {
+  opacity: 0;
+  transform: translateY(-20px);
+  transition-delay: 0s;
+}
+.quality-products__active-info.is-exiting .quality-products__active-copy--location {
+  opacity: 0;
+  transform: translateY(-18px);
+  transition-delay: 0.12s;
+}
+.quality-products__active-info.is-entering .quality-products__active-copy--title {
+  opacity: 0;
+  transform: translateY(96px);
+  transition-delay: 0s;
+}
+.quality-products__active-info.is-entering .quality-products__active-copy--location {
+  opacity: 0;
+  transform: translateY(88px);
+  transition-delay: 0.12s;
+}
+.quality-products__active-info.is-preparing-enter .quality-products__active-copy {
+  transition: none;
+}
+.quality-products__active-title {
+  margin: 0 0 1rem;
+  font-size: clamp(2.4rem, 2vw, 3.6rem);
+  font-weight: 400;
+  letter-spacing: 0;
+  text-align: center;
+}
+.quality-products__active-location {
+  margin: 0;
+  color: rgba(var(--color-foreground), 0.65);
+  font-size: clamp(1.6rem, 1.4vw, 2.4rem);
+  text-align: center;
+}
+@media screen and (max-width: 749px) {
+  .quality-products {
+    padding: 5rem 0 4rem;
+  }
+  .quality-products__header {
+    margin-bottom: 2.5rem;
+  }
+  .quality-products__slider {
+    --slide-width: clamp(200px, 65vw, 320px);
+    height: clamp(316px, calc(65vw * 1.4238 + 32px), 488px);
+  }
+  .quality-products__drag-cursor {
+    width: 48px;
+    height: 48px;
+  }
+}

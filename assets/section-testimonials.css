@@ -1,0 +1,109 @@
+.testimonials {
+  overflow: hidden;
+}
+.testimonials__header {
+  margin-bottom: 4rem;
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+  text-align: center;
+}
+.testimonials.is-visible .testimonials__header {
+  opacity: 1;
+  transform: translateY(0);
+}
+.testimonials__header h2 {
+  font-size: clamp(3rem, 4vw, 5.6rem);
+  font-weight: 400;
+  margin: 0 0 1rem;
+}
+.testimonials__description {
+  font-size: clamp(1.6rem, 2vw, 2.4rem);
+  color: rgba(var(--color-foreground), 0.75);
+  max-width: 750px;
+  margin: 0 auto;
+}
+
+.testimonials__grid {
+  display: grid;
+  gap: 30px;
+}
+
+.testimonials__card {
+  padding: 3.5rem 3rem;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.04);
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+  display: flex;
+  flex-direction: column;
+}
+.testimonials.is-visible .testimonials__card {
+  opacity: 1;
+  transform: translateY(0);
+}
+.testimonials__card:hover {
+  box-shadow: 0 15px 40px rgba(0,0,0,0.08);
+}
+
+.testimonials__stars {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 2rem;
+}
+
+.testimonials__quote {
+  margin: 0 0 3rem;
+  font-size: clamp(1.6rem, 1.8vw, 1.8rem);
+  line-height: 1.6;
+  color: rgba(var(--color-foreground), 0.85);
+  font-style: italic;
+  flex-grow: 1;
+}
+
+.testimonials__author-info {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  margin-top: auto;
+}
+
+.testimonials__author-image,
+.testimonials__author-image--placeholder {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.testimonials__author-image--placeholder {
+  background-color: #f0f0f0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+}
+
+.testimonials__author-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.testimonials__author {
+  font-style: normal;
+  font-weight: 600;
+  font-size: 1.6rem;
+  color: rgb(var(--color-foreground));
+  margin-bottom: 2px;
+}
+
+.testimonials__role {
+  font-size: 1.4rem;
+  color: rgba(var(--color-foreground), 0.6);
+}
+
+@media screen and (max-width: 749px) {
+  .testimonials__card {
+    padding: 2.5rem 2rem;
+  }
+}
