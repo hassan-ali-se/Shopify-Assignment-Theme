@@ -1,0 +1,34 @@
+<div class="slider-navigation">
+  <button class="slider-navigation__prev" aria-label="Previous">
+    {% render 'icon-caret' %}
+  </button>
+  <button class="slider-navigation__next" aria-label="Next">
+    {% render 'icon-caret' %}
+  </button>
+</div>
+
+<style>
+.slider-navigation {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  margin-top: 2rem;
+}
+.slider-navigation button {
+  background: none;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.slider-navigation__prev svg {
+  transform: rotate(90deg);
+}
+.slider-navigation__next svg {
+  transform: rotate(-90deg);
+}
+</style>

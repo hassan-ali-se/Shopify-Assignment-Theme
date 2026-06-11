@@ -1,0 +1,15 @@
+<div class="custom-image-card">
+  {% if image != blank %}
+    <img src="{{ image | image_url: width: 600 }}" alt="{{ alt_text }}" loading="lazy" width="600" height="{{ 600 | divided_by: image.aspect_ratio }}">
+  {% else %}
+    {{ 'image' | placeholder_svg_tag: 'placeholder-svg' }}
+  {% endif %}
+</div>
+
+<style>
+.custom-image-card img, .custom-image-card svg {
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+</style>
